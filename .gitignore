@@ -1,0 +1,60 @@
+# Logs & Runtime
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+nodemon.crash.log
+
+# Dependencies (для монорепозитория и отдельных папок client/server)
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment Variables (Секреты и API ключи)
+.env
+.env.local
+.env.*.local
+*.env
+
+# Production Build Output (Сборка Vite/Vue)
+dist/
+dist-ssr/
+build/
+client/dist/
+client/build/
+
+# Vite & Testing Caches
+.vite/
+.cache/
+.node_repl_history
+.yarn/cache
+.yarn/unplugged
+
+# IDE & Code Editors
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# User Uploads / Media (Если сервер принимает или хранит локальные файлы)
+server/uploads/
+server/media/
+uploads/%   

@@ -1,0 +1,63 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Team {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  matchesAsA Match[] @relation("TeamA")
+  matchesAsB Match[] @relation("TeamB")
+  wonMatches Match[] @relation("Winner")
+  wonSets    Set[]   @relation("SetWinner")
+}
+
+model Match {
+  id                 String   @id @default(uuid())
+  teamAId            String
+  teamBId            String
+  scheduledTime      String   // HH:mm (однодневный турнир)
+  status             String   @default("SCHEDULED") // SCHEDULED, LIVE, FINISHED
+  currentSet         Int      @default(1)
+  teamACurrentScore  Int      @default(0)
+  teamBCurrentScore  Int      @default(0)
+  winnerId           String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  teamA  Team  @relation("TeamA", fields: [teamAId], references: [id], onDelete: Restrict)
+  teamB  Team  @relation("TeamB", fields: [teamBId], references: [id], onDelete: Restrict)
+  winner Team? @relation("Winner", fields: [winnerId], references: [id], onDelete: SetNull)
+
+  sets Set[]
+}
+
+model Set {
+  id         String   @id @default(uuid())
+  matchId    String
+  setNumber  Int
+  teamAScore Int      @default(0)
+  teamBScore Int      @default(0)
+  winnerId   String?
+  status     String   @default("IN_PROGRESS") // IN_PROGRESS, FINISHED
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  match  Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  winner Team? @relation("SetWinner", fields: [winnerId], references: [id], onDelete: SetNull)
+
+  @@unique([matchId, setNumber])
+}
+
+model Admin {
+  id       String @id @default(uuid())
+  login    String @unique
+  password String
+}
