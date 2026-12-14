@@ -9,6 +9,11 @@ export function validateSetScore(teamAScore, teamBScore) {
     return { valid: false, error: 'Очки должны быть числами' };
   }
 
+  if (!Number.isFinite(teamAScore) || !Number.isFinite(teamBScore) ||
+      !Number.isInteger(teamAScore) || !Number.isInteger(teamBScore)) {
+    return { valid: false, error: 'Очки должны быть конечными целыми числами' };
+  }
+
   if (teamAScore < 0 || teamBScore < 0) {
     return { valid: false, error: 'Счёт не может быть отрицательным' };
   }
